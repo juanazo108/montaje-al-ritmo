@@ -1,0 +1,13 @@
+# entorno de Python
+.venv/
+__pycache__/
+*.pyc
+
+# lo que se genera al ejecutar (se rehace con los scripts)
+ejemplos/material/
+ejemplos/salida/
+salida/
+
+# nunca subas tu material ni tus claves
+*.env
+.env*

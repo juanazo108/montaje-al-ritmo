@@ -1,0 +1,58 @@
+{
+  "_que_es": "Vídeo de ejemplo hecho solo con material libre (creado por ejemplos/crear_material.py). Cópialo y cambia fotos, música, palabras y planos.",
+  "salida": "salida/ejemplo.mp4",
+  "ancho": 1080, "alto": 1920, "fps": 30,
+  "duracion": 15.5,
+  "tipografia": "../fuentes/ArchivoBlack-Regular.ttf",
+
+  "musica": {
+    "archivo": "material/bateria.wav",
+    "desde": 0.0
+  },
+
+  "_palabras": "El momento (s) en que se dice cada palabra. Con tu voz, sácalos con: python -m ritmo.palabras tu-voz.m4a. Aquí no hay voz: van sobre los golpes de la batería.",
+  "palabras": [
+    ["TU", 0.5], ["VÍDEO", 0.75], ["AL", 1.5], ["RITMO", 1.75],
+    ["CARTELES", 2.0], ["QUE", 2.5], ["SE", 2.75], ["ARMAN", 3.0],
+    ["TODO", 4.0], ["AL#2", 4.25], ["GOLPE", 4.5],
+    ["TRES", 6.0], ["FOTOS", 6.25],
+    ["UN", 7.1], ["PARÓN", 7.45],
+    ["DETRÁS", 8.0], ["DEL", 8.5], ["SUJETO", 8.75],
+    ["Y", 10.0], ["TIRAS", 10.25],
+    ["¿Y", 12.0], ["TÚ?", 12.5],
+    ["FIN", 14.0]
+  ],
+
+  "planos": [
+    {"tipo": "caja_sobre_video", "desde": 0, "video": "material/clip.mp4",
+     "lineas": [["TU", "VÍDEO"], ["AL"], ["RITMO"]], "topes": [150, 300, 300],
+     "alto_caja": 900, "cae_en": "@TU", "crece_en": "@AL"},
+
+    {"tipo": "texto", "desde": "@CARTELES",
+     "lineas": [["CARTELES"], ["QUE", "SE"], ["ARMAN"]], "topes": [220, 320, 300]},
+
+    {"tipo": "cascada", "desde": "@TODO", "ultima_en": 5.6,
+     "lineas": [["TODO"], ["AL#2", "GOLPE"]], "topes": [240, 200],
+     "cartas": ["material/carta-1.png", "material/carta-2.png", "material/carta-3.png",
+                "material/carta-4.png", "material/carta-5.png", "material/carta-6.png"]},
+
+    {"tipo": "banda", "desde": "@TRES", "fotos": ["material/paisaje-1.jpg", "material/paisaje-2.jpg", "material/paisaje-3.jpg"],
+     "lineas": [["TRES"], ["FOTOS"]], "topes": [300, 220], "contador": "{n}/3", "alinea": "izq", "vert": "abajo"},
+
+    {"tipo": "texto", "desde": 7.0, "lineas": [["UN"], ["PARÓN"]], "topes": [420, 300]},
+
+    {"tipo": "detras", "desde": "@DETRÁS", "foto": "material/sujeto.jpg", "mascara": "material/sujeto-mascara.png",
+     "lineas": [["DETRÁS"]], "topes": [330], "caja": [40, 560, 1040, 900]},
+
+    {"tipo": "foto", "desde": "@Y", "entrada": "franjas", "foto": "material/paisaje-2.jpg",
+     "franjas_de": "material/paisaje-1.jpg", "lineas": [["Y", "TIRAS"]], "topes": [260]},
+
+    {"tipo": "texto", "desde": "@¿Y", "lineas": [["¿Y"], ["TÚ?"]], "topes": [500, 500]},
+
+    {"tipo": "texto", "desde": "@FIN", "lineas": [["FIN"]], "topes": [600]}
+  ],
+
+  "sonidos": [
+    {"archivo": "material/silbato.wav", "en": "@DETRÁS", "db": -8}
+  ]
+}

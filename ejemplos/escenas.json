@@ -1,0 +1,35 @@
+{
+  "_que_es": "Segundo ejemplo: las cuatro escenas de papel encadenadas (tiras → anillos → escenario → azulejos). Cada una nace del color en que acaba la anterior, y la última va comprimida para que sus entradas caigan en los golpes. Material creado por ejemplos/crear_material.py.",
+  "salida": "salida/escenas.mp4",
+  "ancho": 1080, "alto": 1920, "fps": 30,
+  "duracion": 15.5,
+  "tipografia": "../fuentes/ArchivoBlack-Regular.ttf",
+
+  "musica": {"archivo": "material/bateria.wav", "desde": 0.0},
+
+  "planos": [
+    {"tipo": "tiras", "desde": 0, "foto": "material/paisaje-1.jpg", "titulo": "TIRAS",
+     "rayas": ["#6b7a3a", "#d6a52a"], "n_tiras": 9, "saltos": "golpes",
+     "agua": ["#9cc7c1", "#5c9e9b", "#357a7f", "#1f5c63"]},
+
+    {"tipo": "anillos", "desde": 3.6, "color_inicial": "anterior", "foto": "material/paisaje-2.jpg",
+     "titulo": "ANILLOS", "texto_anillo": "GIRA Y GIRA", "colores": ["#e0762b", "#d6a52a", "#f1e9d6"], "fondo": "#1f5c63", "tapa": "#6b7a3a"},
+
+    {"tipo": "escenario", "desde": 7.0, "color_inicial": "anterior", "foto": "material/paisaje-3.jpg",
+     "titulo": "ESCENARIO", "titulo_en": 1.3, "foto_en": 1.0,
+     "objetos": ["material/banderin-1.png", "material/banderin-2.png", "material/banderin-3.png"],
+     "estallido": {"colores": ["#f1e9d6", "#e0762b", "#1f5c63", "#d6a52a"]}},
+
+    {"tipo": "azulejos", "desde": 10.5, "color_inicial": "anterior", "foto": "material/paisaje-4.jpg",
+     "rayos": ["#d6a52a", "#f1e9d6"],
+     "azulejos": ["material/azulejo-1.png", "material/azulejo-2.png", "material/azulejo-3.png"],
+     "cartas": ["material/mosaico-01.png", "material/mosaico-02.png", "material/mosaico-03.png", "material/mosaico-04.png",
+                "material/mosaico-05.png", "material/mosaico-06.png", "material/mosaico-07.png", "material/mosaico-08.png",
+                "material/mosaico-09.png", "material/mosaico-10.png", "material/mosaico-11.png", "material/mosaico-12.png"],
+     "foto_en": 0.15, "alicatar_en": 0.5, "por_pieza": 0.12, "vuelta_en": 4.1,
+     "titulo": "MOSAICO", "titulo_en": 5.2, "titulo_y": 0.5, "titulo_alto": 140, "titulo_papel": "#2b2620", "titulo_tinta": "#f1e9d6",
+
+     "_comprimir": "A su velocidad natural la escena dura 6,8 s y aquí solo hay 5. En vez de cortar, se acelera por trozos: el primer azulejo y la vuelta caen en golpes de la batería, y el título en el golpe final (14,0).",
+     "comprimir": {"dura": 6.8, "anclas": [[0.5, "golpe"], [4.1, "golpe"], [5.2, 14.0]]}}
+  ]
+}

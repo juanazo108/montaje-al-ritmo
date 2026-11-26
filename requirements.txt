@@ -1,0 +1,7 @@
+numpy
+pillow
+librosa
+soundfile
+scipy
+# opcional, para sacar los tiempos de las palabras de tu voz:
+# faster-whisper
